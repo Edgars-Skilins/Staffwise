@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Staffwise.Api.Tests/Staffwise.Api.Tests.csproj" />
+  <Project Path="Staffwise.Api/Staffwise.Api.csproj" />
+</Solution>
