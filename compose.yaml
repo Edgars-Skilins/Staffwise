@@ -5,7 +5,11 @@ services:
       context: ./Staffwise.Api
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__DefaultConnection: ${DATABASE_CONNECTION_STRING:-"Host=postgres;Port=5432;Database=Staffwise;Username=Staffwise;Password=${POSTGRES_PASSWORD}"}
     restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   web:
     build:
@@ -15,3 +19,25 @@ services:
     depends_on:
       - api
     restart: unless-stopped
+
+  postgres:
+    image: postgres:19
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: Staffwise
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Postgres password is mandatory}
+      POSTGRES_DB_USER: ${POSTGRES_DB_USER:-staffwise}
+      POSTGRES_DB_PASSWORD: ${POSTGRES_DB_PASSWORD:?Database password is mandatory}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  postgres_data:
