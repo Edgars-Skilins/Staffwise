@@ -1,0 +1,22 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Staffwise PostgreSQL",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "Staffwise",
+      "Username": "staffwise",
+      "SSLMode": "prefer"
+    },
+    "2": {
+      "Name": "Staffwise Superuser",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "Staffwise",
+      "Username": "postgres",
+      "SSLMode": "prefer"
+    }
+  }
+}
