@@ -1,0 +1,41 @@
+services:
+  api:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    build:
+      target: development    
+    volumes:
+      - ./Staffwise.Api:/src
+      - api_bin:/src/bin
+      - api_obj:/src/obj
+
+  web:
+    build:
+      target: development
+    volumes:
+      - ./web:/app
+      - web_node_modules:/app/node_modules
+
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@staffwise.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:?Pgadmin password is missing}
+      PGADMIN_REPLACE_SERVERS_ON_STARTUP: "True"
+    ports:
+      - "127.0.0.1:${PGADMIN_PORT:-8081}:80"      
+    volumes:
+      - ./postgres/pgadmin/servers.json:/pgadmin4/servers.json:ro
+      - pgadmin_data:/var/lib/pgadmin
+    mem_limit: 256m
+    
+volumes:
+  api_bin:
+  api_obj:
+  web_node_modules:
+  pgadmin_data:
