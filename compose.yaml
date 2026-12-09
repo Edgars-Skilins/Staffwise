@@ -1,3 +1,4 @@
+name: Staffwise
 services:
   api:
     build:
